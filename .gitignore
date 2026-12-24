@@ -1,0 +1,23 @@
+# built files
+build/
+dist/
+__pycache__/
+# but the ready app for the radio stays, so that nobody needs a compiler
+!/radio/build/
+/radio/build/*
+!/radio/build/SSTVLink.app
+
+# tools
+.gradle/
+.kotlin/
+.venv/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# of this computer, or secret
+local.properties
+prihlaseni.properties
+*.jks
+*.keystore
