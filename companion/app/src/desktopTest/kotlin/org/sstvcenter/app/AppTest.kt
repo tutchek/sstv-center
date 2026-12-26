@@ -219,7 +219,7 @@ class AppTest {
         File(dir, "settings.properties").writeText("clock.ppm=-1025\nqth=50.02 14.04 250.0\n"); File(dir, "tle-25544.txt").writeText("-")
         val radio = FakeRadio(FloatArray(0), 1); var opened = false; val base = DesktopPlatform()
         val c = Center(object : Platform by base { override val dir = dir; override fun openRadio(): SerialLink? = if (opened) null else { opened = true; radio } })
-        wait(20, "hello") { c.info != null }; assertEquals(Region.ONE, c.region)
+        wait(20, "hello") { c.info != null }; assertEquals(Region.ONE, c.region); assertEquals(null, c.power); c.choosePower(6)
         val scene = ImageComposeScene(900, 1700, Density(1f)) { App(c) }; var t = 0L
         fun shot(n: String) { repeat(30) { scene.render(t); t += 50_000_000 }; File(shots, "$n.png").writeBytes(scene.render(t).encodeToData(EncodedImageFormat.PNG)!!.bytes) }
         fun tap(x: Float, y: Float) { scene.sendPointerEvent(PointerEventType.Press, Offset(x, y)); scene.sendPointerEvent(PointerEventType.Release, Offset(x, y)); shot("tmp") }
@@ -232,6 +232,9 @@ class AppTest {
         tap(500f, 95f); shot("plan_setup"); tap(450f, 587f); tap(450f, 700f); shot("plan_region")
         tap(573f, 938f); assertEquals(Region.ONE, c.region)
         tap(450f, 587f); tap(450f, 700f); tap(658f, 938f); assertEquals(Region.TWO, c.region); assertEquals("2", c.settings["region", ""])
+        // the power stays: sent with it, after a change of the tab, and in the next run
+        assertTrue("power M " in File(dir, "vysilani.log").readText()); tap(143f, 95f); shot("plan_power"); assertEquals(6, c.power)
+        val again = Center(object : Platform by base { override val dir = dir; override fun openRadio(): SerialLink? = null }); assertEquals(6, again.power); again.choosePower(null); assertEquals("", again.settings["tx.power", "x"]); again.close()
         scene.close(); c.close()
     }
     @Test fun undoAndRedo() {

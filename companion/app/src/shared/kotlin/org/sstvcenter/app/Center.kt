@@ -121,6 +121,9 @@ class Center(val platform: Platform) {
     })
 
     // ---- transmission ----
+    /** 1 to 7, or null for whatever the radio's VFO has. Kept between the tabs and the runs of the app. */
+    var power by mutableStateOf(settings["tx.power", ""].toIntOrNull()?.takeIf { it in 1..7 }); private set
+    fun choosePower(level: Int?) { power = level; settings["tx.power"] = level?.toString() ?: "" }
     var txProgress by mutableStateOf<Double?>(null); private set
     var txNote by mutableStateOf(""); private set
     /** How far down the picture the transmission is, 0..1; null before and after the picture. */

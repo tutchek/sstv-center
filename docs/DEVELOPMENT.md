@@ -78,7 +78,7 @@ On a PC in `~/SSTV Center` (or `SSTV_CENTER_DIR`; a second running copy uses `SS
 | `vysilani.log` | One line for each transmission |
 | `tle-<number>.txt` | Orbital elements |
 
-Settings: `lang`, `region` (1, 2 or 3), `call`, `op` (operator's name), `qth` (latitude, longitude, altitude), `tx.mode`, `doppler`, `sat.name`, `sat.id`, `sat.hz`, `sound.in`, `sound.out`, `clock.ppm`, `clock.tx`, `clock.tx.<power>`.
+Settings: `lang`, `region` (1, 2 or 3), `call`, `op` (operator's name), `qth` (latitude, longitude, altitude), `tx.mode`, `tx.power` (1 to 7, empty: as the VFO), `doppler`, `sat.name`, `sat.id`, `sat.hz`, `sound.in`, `sound.out`, `clock.ppm`, `clock.tx`, `clock.tx.<power>`.
 
 ## Reading vysilani.log
 

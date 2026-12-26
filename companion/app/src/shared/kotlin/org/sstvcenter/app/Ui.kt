@@ -165,7 +165,7 @@ private fun <T> Choice(label: String, items: List<T>, text: (T) -> String, enabl
 @Composable
 private fun TxScreen(c: Center) = Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
     val d = c.draft; val mode = d.mode
-    var power by remember { mutableStateOf<Int?>(null) }
+    val power = c.power; val powerText = power?.let { tr("Power %s", powerName(it)) } ?: tr("Power as the VFO")
     var ask by remember { mutableStateOf(false) }; var entry by remember { mutableStateOf<org.sstvcenter.core.Qso?>(null) }
     val busy = c.txProgress != null
     val measurer = rememberTextMeasurer(); val r = remember(measurer) { Renderer(measurer) }
@@ -207,7 +207,7 @@ private fun TxScreen(c: Center) = Column(Modifier.fillMaxSize().verticalScroll(r
             Button({ c.stopSending() }, colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, Color.Black)) { Text(tr("Stop the transmission")) }
         } else FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button({ if (c.sound) c.send(mode, r.picture(image, d.items), null) else ask = true }, enabled = c.ready) { Text(if (c.sound) tr("Send by sound") else if (s == null) tr("Transmit") else tr("Transmit on %s", mhz(s.txHz))) }
-            if (!c.sound) Choice(power?.let { tr("Power %s", powerName(it)) } ?: tr("Power as the VFO"), listOf<Int?>(null) + (1..7), { it?.let(::powerName) ?: tr("As the VFO") }) { power = it }
+            if (!c.sound) Choice(powerText, listOf<Int?>(null) + (1..7), { it?.let(::powerName) ?: tr("As the VFO") }) { c.choosePower(it) }
             OutlinedButton({ c.exportWav(mode, r.picture(image, d.items)) }) { Text(tr("Save as WAV")) }
         }
         if (!busy && s != null && s.txState != 0) Text(Radio.TxResult.of(s.txState).text, color = MaterialTheme.colorScheme.secondary)
@@ -217,7 +217,7 @@ private fun TxScreen(c: Center) = Column(Modifier.fillMaxSize().verticalScroll(r
         val warn = s?.let { warning(c, it.txHz) }; var sure by remember(ask, s?.txHz) { mutableStateOf(false) }
         if (ask && s != null) AlertDialog({ ask = false }, title = { Text(tr("Transmit %s on %s?", mode.name, mhz(s.txHz))) },
             text = { Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-                Text(tr("The radio will transmit for %d seconds without a break. You can stop it here or by the EXIT key on the radio.", mode.durationS.toInt() + 2))
+                Text(tr("The radio will transmit for %d seconds without a break. You can stop it here or by the EXIT key on the radio.", mode.durationS.toInt() + 2) + " $powerText.")
                 if (c.call.isEmpty()) Text(tr("Only a licensed radio amateur may transmit, on frequencies and with a power allowed by the law of the country. No callsign is filled in in Settings."), color = MaterialTheme.colorScheme.secondary)
                 if (warn != null) {
                     Warning(warn)

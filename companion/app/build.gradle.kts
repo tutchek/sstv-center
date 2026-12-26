@@ -9,7 +9,7 @@ plugins {
 }
 
 /** The only place with the version: for the APK, the dist folder and the app's own screen. */
-val appVersion = "0.12.0"
+val appVersion = "0.12.1"
 val versionSource by tasks.registering {
     val v = appVersion; val dir = layout.buildDirectory.dir("generated/version")
     inputs.property("version", v); outputs.dir(dir)
@@ -44,7 +44,7 @@ tasks.withType<Test>().configureEach { testLogging { showStandardStreams = true;
 android {
     namespace = "org.sstvcenter.app"
     compileSdk = 36
-    defaultConfig { applicationId = "org.sstvcenter.app"; minSdk = 26; targetSdk = 36; versionCode = 18; versionName = appVersion }
+    defaultConfig { applicationId = "org.sstvcenter.app"; minSdk = 26; targetSdk = 36; versionCode = 19; versionName = appVersion }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     lint { checkReleaseBuilds = false }
 }
